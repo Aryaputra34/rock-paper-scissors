@@ -1,26 +1,20 @@
-console.log("Hello World!!")
 
 let humanScore = 0;
 let computerScore = 0;
+
+const choiceArray = ["rock", "paper", "scissors"];
 
 function getComputerChoice(){
     return Math.floor(Math.random() * 3)
 }
 
-const choiceArray = ["rock", "paper", "scissors"];
-
-// console.log(getComputerChoice());
-// console.log(choiceArray);
-
 
 function getHumanChoice(){
-    let userPrompt = prompt("Choose rock, paper, or scissor", "Rock");
+    let userPrompt = prompt("Choose rock, paper, or scissor");
     let userChoice = userPrompt.toLowerCase();
-    let humanChoice = choiceArray.indexOf("rock");
+    let humanChoice = choiceArray.indexOf(userChoice);
     return humanChoice;
 }
-
-// console.log(getHumanChoice());
 
 // rock = 0
 // paper = 1
