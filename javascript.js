@@ -1,79 +1,45 @@
-
-let humanScore = 0;
-let computerScore = 0;
-
-const choiceArray = ["rock", "paper", "scissors"];
-
 function getComputerChoice(){
-    return Math.floor(Math.random() * 3)
+    let computerChoiceInt = Math.floor(Math.random() * 3)
+    switch (computerChoiceInt){
+        case 0:
+            return "rock";
+        case 1:
+            return "paper";
+        case 2: 
+            return "scissors";
+    }
 }
-
 
 function getHumanChoice(){
     let userPrompt = prompt("Choose rock, paper, or scissor");
     let userChoice = userPrompt.toLowerCase();
-    let humanChoice = choiceArray.indexOf(userChoice);
-    return humanChoice;
+    return userChoice;
 }
 
-// rock = 0
-// paper = 1
-// scissors = 2
-
-function playRound(humanChoice, computerChoice){
-    switch (humanChoice) {
-        case 0:
-            switch (computerChoice){
-                case 0:
-                    console.log("DRAW!!, You both choose Rock");
-                    break;
-                case 1:
-                    console.log("You Lose!, Paper beats Rock!");
-                    computerScore++;
-                    break;
-                case 2:
-                    console.log("You Win!, Rock beats Scissors!");
-                    humanScore++;
-                    break;
-            }
-            break;
-        case 1:
-            switch (computerChoice){
-                case 0:
-                    console.log("You Win!, Paper beats Rock!");
-                    humanScore++;
-                    break;
-                case 1:
-                    console.log("DRAW!!, You both choose Paper");
-                    break;
-                case 2:
-                    console.log("You Lose!, Scissors beats Paper!");
-                    computerScore++;
-                    break;
-            }
-            break;
-        case 2:
-            switch (computerChoice){
-                case 0:
-                    console.log("You Lose!, Rock beats Scissors!");
-                    computerScore++;
-                    break;
-                case 1:
-                    console.log("You Win!, Scissors beats Paper!");
-                    humanScore++;
-                    break;
-                case 2:
-                    console.log("DRAW!! You both choose Scissors");
-                    break;
-            }
-            break;
+function playRound(humanChoice, computerChoice, humanScore, computerScore){
+    if(humanChoice === computerChoice){
+        console.log(`DRAW!! You both pick ${humanChoice}`)
+    } else if (
+        humanChoice == "rock" && computerChoice == "scissors" ||
+        humanChoice == "paper" && computerChoice == "rock" ||
+        humanChoice == "scissors" && computerChoice == "paper"
+    ){
+        console.log(`You win, ${humanChoice} beats ${computerChoice}`);
+        humanScore++;
+    } else {
+        console.log(`You lose, ${humanChoice} cannot beat ${computerChoice}`);
+        computerScore++;
     }
+
+    return [humanScore, computerScore];
 }
 
 
 function playGame(){
+    let humanScore = 0;
+    let computerScore = 0;
+    
     while(true){
-
         if (humanScore == 5 || computerScore == 5){
             if(humanScore > computerScore){
                 console.log("YOU WIN!!");
@@ -83,10 +49,7 @@ function playGame(){
             break;
         }
 
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-
-        console.log(playRound(humanSelection, computerSelection));
+        [humanScore, computerScore] = playRound(getHumanChoice(), getComputerChoice(), humanScore, computerScore)
         console.log(`Your score: ${humanScore}\nComputer score: ${computerScore}\n`)
     }
 
